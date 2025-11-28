@@ -433,11 +433,11 @@
   },
   "calliopemini.pin3": {
     "message": "pin3",
-    "description": "(field name) Pin with digital and touch features."
+    "description": "(field name) Pin with digital, analog and touch features."
   },
   "calliopemini.pin3.summary": {
     "message": "Pin mit digitalen und Touch-Funktionen.",
-    "description": "Pin with digital and touch features."
+    "description": "Pin with digital, analog and touch features."
   },
   "calliopemini.pin4": {
     "message": "pin4",
@@ -585,11 +585,11 @@
   },
   "calliopemini.pin_RGB": {
     "message": "pin rgb",
-    "description": "(field name) RGB-LEDs on internal pin."
+    "description": "(field name) Pin with digital features."
   },
   "calliopemini.pin_RGB.summary": {
-    "message": "Interne RGB-LEDs.",
-    "description": "RGB-LEDs on internal pin."
+    "message": "Pin mit digitalen Funktionen.",
+    "description": "Pin with digital features."
   },
   "calliopemini.pin_speaker": {
     "message": "pin speaker",
@@ -2697,7 +2697,7 @@
   },
   "calliopemini.spi.init.param-name.mode": {
     "message": "mode",
-    "description": "(parameter name) Determines the combination of clock polarity and phase - `see online table <https://calliope.cc/programmieren/editoren/python/python-api>`_."
+    "description": "(parameter name) Determines the combination of clock polarity and phase - `see online table <https://calliope.cc/programmieren/editoren/python/python-api#spiinit>`_."
   },
   "calliopemini.spi.init.param-doc.mode": {
     "message": "Bestimmt die Kombination von Taktpolarität und Phase - `siehe Online-Tabelle <https://calliope.cc/programmieren/editoren/python/python-api>`_.",
@@ -4105,7 +4105,7 @@
   },
   "music.play.param-name.music": {
     "message": "music",
-    "description": "(parameter name) music specified in `a special notation <https://calliope.cc/programmieren/editoren/python/python-api`_"
+    "description": "(parameter name) music specified in `a special notation <https://calliope.cc/programmieren/editoren/python/python-api#musicalnotation>`_"
   },
   "music.play.param-doc.music": {
     "message": "Musik die in `einer speziellen Notation <https://calliope.cc/programmieren/editoren/python/python-api>`_ angegeben ist.",

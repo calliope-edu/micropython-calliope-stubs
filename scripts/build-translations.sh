@@ -5,8 +5,8 @@
 
 set -euxo pipefail
 
-#languages="ca de es-es fr ja ko nl zh-cn zh-tw"
-languages="de"
+#languages="ca de es fr ja ko nl zh-cn zh-tw"
+languages="de fr nl es"
 
 for language in $languages; do
     lower="${language}"

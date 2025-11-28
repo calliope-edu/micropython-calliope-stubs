@@ -1,18 +1,15 @@
-"""Control the built-in speaker (V3 only).
-"""
+"""De ingebouwde luidspreker bedienen (alleen V3)."""
 
 def off() -> None:
-    """Turn the speaker off.
+    """De luidspreker uitschakelen.
 
-    Example: ``speaker.off()``
+Example: ``speaker.off()``
 
-    This does not disable sound output to an edge connector pin.
-    """
+This does not disable sound output to an edge connector pin."""
     ...
 
 def on() -> None:
-    """Turn the speaker on.
+    """De luidspreker inschakelen.
 
-    Example: ``speaker.on()``
-    """
+Example: ``speaker.on()``"""
     ...

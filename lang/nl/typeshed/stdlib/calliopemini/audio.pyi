@@ -1,160 +1,124 @@
-"""Play sounds using the Calliope mini (import ``audio`` for V1,V2 compatibility).
-"""
-
+"""Speel geluiden af met de Calliope mini."""
 from ..calliope import MicroBitDigitalPin, Sound, pin0
 from typing import ClassVar, Iterable, Union
 
-def play(
-    source: Union[Iterable[AudioFrame], Sound, SoundEffect],
-    wait: bool = True,
-    pin: MicroBitDigitalPin = pin0,
-    return_pin: Union[MicroBitDigitalPin, None] = None,
-) -> None:
-    """Play a built-in sound, sound effect or custom audio frames.
+def play(source: Union[Iterable[AudioFrame], Sound, SoundEffect], wait: bool=True, pin: MicroBitDigitalPin=pin0, return_pin: Union[MicroBitDigitalPin, None]=None) -> None:
+    """Speel een ingebouwd geluid, geluidseffect of aangepaste audioframes af. (afspelen)
 
-    Example: ``audio.play(Sound.GIGGLE)``
+Example: ``audio.play(Sound.GIGGLE)``
 
-    :param source: A built-in ``Sound`` such as ``Sound.GIGGLE``, a ``SoundEffect`` or sample data as an iterable of ``AudioFrame`` objects.
-    :param wait: If ``wait`` is ``True``, this function will block until the sound is complete.
-    :param pin: An optional argument to specify the output pin can be used to  override the default of ``pin0``. If we do not want any sound to play we can use ``pin=None``.
-    :param return_pin: Specifies a differential edge connector pin to connect to an external speaker instead of ground. This is ignored for the **V3** revision.
-    """
+:param source: (bron) Een ingebouwde ``Sound`` zoals ``Sound.GIGGLE``, een ``SoundEffect`` of voorbeeldgegevens als een iterabele van ``AudioFrame``-objecten.
+:param wait: (wachten) Als ``wait`` ``True`` is, blokkeert deze functie totdat het geluid is afgelopen.
+:param pin: Een optioneel argument om de uitvoerpin te specificeren waarmee de standaard van ``pin0`` kan worden overschreven. Als we geen geluid willen afspelen, kunnen we ``pin=None`` gebruiken.
+:param return_pin: (retourpin) Specificeert een differentiële randconnectorpin om aan te sluiten op een externe luidspreker in plaats van op aarde. Dit wordt genegeerd voor de **V3**-versie."""
 
 def is_playing() -> bool:
-    """Check whether a sound is playing.
+    """Controleer of er een geluid wordt afgespeeld. (speelt af)
 
-    Example: ``audio.is_playing()``
+Example: ``audio.is_playing()``
 
-    :return: ``True`` if audio is playing, otherwise ``False``."""
+:return: ``True`` if audio is playing, otherwise ``False``."""
     ...
 
 def stop() -> None:
-    """Stop all audio playback.
+    """Stop alle audio-afspeelacties.
 
-    Example: ``audio.stop()``
-    """
+Example: ``audio.stop()``"""
     ...
 
 class SoundEffect:
-    """A sound effect, composed by a set of parameters configured via the constructor or attributes."""
-
+    """Een geluidseffect, samengesteld uit een set parameters die zijn geconfigureerd via de constructor of attributen. (geluidseffect)"""
     WAVEFORM_SINE: ClassVar[int]
-    """Sine wave option used for the ``waveform`` parameter."""
-
+    """Sinusgolfoptie gebruikt voor de parameter ``waveform``. (golfvorm sinus)"""
     WAVEFORM_SAWTOOTH: ClassVar[int]
-    """Sawtooth wave option used for the ``waveform`` parameter."""
-
+    """Zaagtandgolfoptie gebruikt voor de parameter ``waveform``. (golfvorm zaagtand)"""
     WAVEFORM_TRIANGLE: ClassVar[int]
-    """Triangle wave option used for the ``waveform`` parameter."""
-
+    """Driehoeksgolfoptie gebruikt voor de parameter ``waveform``. (golfvorm driehoek)"""
     WAVEFORM_SQUARE: ClassVar[int]
-    """Square wave option used for the ``waveform`` parameter."""
-
+    """Vierkante golfoptie gebruikt voor de parameter ``waveform``. (golfvorm vierkant)"""
     WAVEFORM_NOISE: ClassVar[int]
-    """Noise option used for the ``waveform`` parameter."""
-
+    """Ruisoptie gebruikt voor de parameter ``waveform``. (golfvorm ruis)"""
     SHAPE_LINEAR: ClassVar[int]
-    """Linear interpolation option used for the ``shape`` parameter."""
-
+    """Lineaire interpolatieoptie gebruikt voor de parameter ``shape``. (vorm lineair)"""
     SHAPE_CURVE: ClassVar[int]
-    """Curve interpolation option used for the ``shape`` parameter."""
-
+    """Kromme-interpolatieoptie gebruikt voor de parameter ``shape``. (vorm kromme)"""
     SHAPE_LOG: ClassVar[int]
-    """Logarithmic interpolation option used for the ``shape`` parameter."""
-
+    """Logaritmische interpolatieoptie gebruikt voor de parameter ``shape``. (vorm log)"""
     FX_NONE: ClassVar[int]
-    """No effect option used for the ``fx`` parameter."""
-
+    """Geen effect-optie gebruikt voor de parameter ``fx``. (fx geen)"""
     FX_TREMOLO: ClassVar[int]
-    """Tremelo effect option used for the ``fx`` parameter."""
-
+    """Tremolo-effectoptie gebruikt voor de parameter ``fx``."""
     FX_VIBRATO: ClassVar[int]
-    """Vibrato effect option used for the ``fx`` parameter."""
-
+    """Vibrato-effectoptie gebruikt voor de parameter ``fx``."""
     FX_WARBLE: ClassVar[int]
-    """Warble effect option used for the ``fx`` parameter."""
-
+    """Triller-effectoptie gebruikt voor de parameter ``fx``. (fx triller)"""
     freq_start: int
-    """Start frequency in Hertz (Hz), a number between ``0`` and ``9999``"""
-
+    """Startfrequentie in Hertz (Hz), een getal tussen ``0`` en ``9999``"""
     freq_end: int
-    """End frequency in Hertz (Hz), a number between ``0`` and ``9999``"""
-
+    """Eindfrequentie in Hertz (Hz), een getal tussen ``0`` en ``9999`` (freq einde)"""
     duration: int
-    """Duration of the sound in milliseconds, a number between ``0`` and ``9999``"""
-
+    """Duur van het geluid in milliseconden, een getal tussen ``0`` en ``9999`` (duur)"""
     vol_start: int
-    """Start volume value, a number between ``0`` and ``255``"""
-
+    """Startvolume, een getal tussen ``0`` en ``255`` (volume start)"""
     vol_end: int
-    """End volume value, a number between ``0`` and ``255``"""
-
+    """Eindvolume, een getal tussen ``0`` en ``255`` (volume einde)"""
     waveform: int
-    """Type of waveform shape, one of these values: ``WAVEFORM_SINE``, ``WAVEFORM_SAWTOOTH``, ``WAVEFORM_TRIANGLE``, ``WAVEFORM_SQUARE``, ``WAVEFORM_NOISE`` (randomly generated noise)"""
-
+    """Type golfvorm, een van deze waarden: ``WAVEFORM_SINE``, ``WAVEFORM_SAWTOOTH``, ``WAVEFORM_TRIANGLE``, ``WAVEFORM_SQUARE``, ``WAVEFORM_NOISE`` (willekeurig gegenereerde ruis) (golfvorm)"""
     fx: int
-    """Effect to add on the sound, one of the following values: ``FX_TREMOLO``, ``FX_VIBRATO``, ``FX_WARBLE``, or ``FX_NONE``"""
-
+    """Effect om aan het geluid toe te voegen, een van de volgende waarden: ``FX_TREMOLO``, ``FX_VIBRATO``, ``FX_WARBLE`` of ``FX_NONE``"""
     shape: int
-    """The type of the interpolation curve between the start and end frequencies, different wave shapes have different rates of change in frequency. One of the following values: ``SHAPE_LINEAR``, ``SHAPE_CURVE``, ``SHAPE_LOG``"""
+    """Het type interpolatiecurve tussen de begin- en eindfrequenties, verschillende golfvormen hebben verschillende snelheden van frequentiewijziging. Een van de volgende waarden: ``SHAPE_LINEAR``, ``SHAPE_CURVE``, ``SHAPE_LOG`` (vorm)"""
 
-    def __init__(
-        self,
-        freq_start: int = 500,
-        freq_end: int = 2500,
-        duration: int = 500,
-        vol_start: int = 255,
-        vol_end: int = 0,
-        waveform: int = WAVEFORM_SQUARE,
-        fx: int = FX_NONE,
-        shape: int = SHAPE_LOG,
-    ):
-        """Create a new sound effect.
+    def __init__(self, freq_start: int=500, freq_end: int=2500, duration: int=500, vol_start: int=255, vol_end: int=0, waveform: int=WAVEFORM_SQUARE, fx: int=FX_NONE, shape: int=SHAPE_LOG):
+        """Maak een nieuw geluidseffect aan.
 
-        Example: ``my_effect = SoundEffect(duration=1000)``
+Example: ``my_effect = SoundEffect(duration=1000)``
 
-        All the parameters are optional, with default values as shown above, and
-        they can all be modified via attributes of the same name. For example, we
-        can first create an effect ``my_effect = SoundEffect(duration=1000)``,
-        and then change its attributes ``my_effect.duration = 500``.
+All the parameters are optional, with default values as shown above, and
+they can all be modified via attributes of the same name. For example, we
+can first create an effect ``my_effect = SoundEffect(duration=1000)``,
+and then change its attributes ``my_effect.duration = 500``.
 
-        :param freq_start: Start frequency in Hertz (Hz), a number between ``0`` and ``9999``.
-        :param freq_end: End frequency in Hertz (Hz), a number between ``0`` and ``9999``.
-        :param duration: Duration of the sound in milliseconds, a number between ``0`` and ``9999``.
-        :param vol_start: Start volume value, a number between ``0`` and ``255``.
-        :param vol_end: End volume value, a number between ``0`` and ``255``.
-        :param waveform: Type of waveform shape, one of these values: ``WAVEFORM_SINE``, ``WAVEFORM_SAWTOOTH``, ``WAVEFORM_TRIANGLE``, ``WAVEFORM_SQUARE``, ``WAVEFORM_NOISE`` (randomly generated noise).
-        :param fx: Effect to add on the sound, one of the following values: ``FX_TREMOLO``, ``FX_VIBRATO``, ``FX_WARBLE``, or ``FX_NONE``.
-        :param shape: The type of the interpolation curve between the start and end frequencies, different wave shapes have different rates of change in frequency. One of the following values: ``SHAPE_LINEAR``, ``SHAPE_CURVE``, ``SHAPE_LOG``.
-        """
+:param freq_start: Startfrequentie in Hertz (Hz), een getal tussen ``0`` en ``9999``.
+:param freq_end: (freq einde) Eindfrequentie in Hertz (Hz), een getal tussen ``0`` en ``9999``.
+:param duration: (duur) Duur van het geluid in milliseconden, een getal tussen ``0`` en ``9999``.
+:param vol_start: (volume start) Startvolume, een getal tussen ``0`` en ``255``.
+:param vol_end: (volume einde) Eindvolume, een getal tussen ``0`` en ``255``.
+:param waveform: (golfvorm) Type golfvorm, een van deze waarden: ``WAVEFORM_SINE``, ``WAVEFORM_SAWTOOTH``, ``WAVEFORM_TRIANGLE``, ``WAVEFORM_SQUARE``, ``WAVEFORM_NOISE`` (willekeurig gegenereerde ruis).
+:param fx: Effect om aan het geluid toe te voegen, een van de volgende waarden: ``FX_TREMOLO``, ``FX_VIBRATO``, ``FX_WARBLE`` of ``FX_NONE``.
+:param shape: (vorm) Het type interpolatiecurve tussen de begin- en eindfrequenties, verschillende golfvormen hebben verschillende snelheden van frequentiewijziging. Een van de volgende waarden: ``SHAPE_LINEAR``, ``SHAPE_CURVE``, ``SHAPE_LOG``."""
+
     def copy(self) -> SoundEffect:
-        """Create a copy of this ``SoundEffect``.
+        """Maak een kopie van dit ``SoundEffect``. (kopiëren)
 
-        Example: ``sound_2 = sound_1.copy()``
+Example: ``sound_2 = sound_1.copy()``
 
-        :return: A copy of the SoundEffect.
-        """
+:return: A copy of the SoundEffect."""
 
 class AudioFrame:
-    """An ``AudioFrame`` object is a list of 32 samples each of which is a unsigned byte
-    (whole number between 0 and 255).
+    """Een ``AudioFrame``-object is een lijst van 32 samples, elk een unsigned byte
+(geheel getal tussen 0 en 255).
 
-    It takes just over 4 ms to play a single frame.
+It takes just over 4 ms to play a single frame.
 
-    Example::
+Example::
 
-        frame = AudioFrame()
-        for i in range(len(frame)):
-            frame[i] = 252 - i * 8
-    """
+    frame = AudioFrame()
+    for i in range(len(frame)):
+        frame[i] = 252 - i * 8"""
 
     def copyfrom(self, other: AudioFrame) -> None:
-        """Overwrite the data in this ``AudioFrame`` with the data from another ``AudioFrame`` instance.
+        """Overschrijf de gegevens in dit ``AudioFrame`` met de gegevens van een andere ``AudioFrame``-instantie. (kopiëren van)
 
-        Example: ``my_frame.copyfrom(source_frame)``
+Example: ``my_frame.copyfrom(source_frame)``
 
-        :param other: ``AudioFrame`` instance from which to copy the data.
-        """
-    def __len__(self) -> int: ...
-    def __setitem__(self, key: int, value: int) -> None: ...
-    def __getitem__(self, key: int) -> int: ...
+:param other: (ander) ``AudioFrame``-instantie waarvan de gegevens moeten worden gekopieerd."""
+
+    def __len__(self) -> int:
+        ...
+
+    def __setitem__(self, key: int, value: int) -> None:
+        ...
+
+    def __getitem__(self, key: int) -> int:
+        ...

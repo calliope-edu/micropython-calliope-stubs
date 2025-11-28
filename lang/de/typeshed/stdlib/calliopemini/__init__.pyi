@@ -325,7 +325,7 @@ pin20: MicroBitDigitalPin
 pin_logo: MicroBitTouchPin
 """Ein Touch-Pin auf der Rückseite des Calliope mini, der standardmäßig auf den kapazitiven Touch-Modus eingestellt ist."""
 pin_RGB: MicroBitDigitalPin
-"""Interne RGB-LEDs."""
+"""Pin mit digitalen Funktionen."""
 pin_speaker: MicroBitAnalogDigitalPin
 """Ein Pin um den Calliope mini Lautsprecher anzusprechen.
 
