@@ -1,17 +1,17 @@
-"""Meet tijd en voeg vertragingen toe aan programma's. (tijd)"""
+"""Meet tijd en voeg vertragingen toe aan programma's."""
 from typing import Union
 
 def sleep(seconds: Union[int, float]) -> None:
-    """Vertraag een aantal seconden. (slapen)
+    """Vertraging van een aantal seconden.
 
 Example: ``time.sleep(1)``
 
-:param seconds: (seconden) Het aantal seconden om voor te slapen.
-Gebruik een floating-point nummer om te slapen voor een fractioneel aantal seconden."""
+:param seconds: Het aantal seconden om te wachten.
+Gebruik een kommagetal om een fractie van een seconde te wachten."""
     ...
 
 def sleep_ms(ms: int) -> None:
-    """Vertraging voor een bepaald aantal milliseconden. (slaap ms)
+    """Vertraging van het opgegeven aantal milliseconden.
 
 Example: ``time.sleep_ms(1_000_000)``
 
@@ -19,7 +19,7 @@ Example: ``time.sleep_ms(1_000_000)``
     ...
 
 def sleep_us(us: int) -> None:
-    """Vertraging voor een bepaald aantal microseconden. (slaap us)
+    """Vertraging van het opgegeven aantal microseconden.
 
 Example: ``time.sleep_us(1000)``
 
@@ -27,7 +27,7 @@ Example: ``time.sleep_us(1000)``
     ...
 
 def ticks_ms() -> int:
-    """Krijg een toenemende milliseconde teller met een willekeurig referentiepunt, dat omwikkeld na een waarde.
+    """Verkrijg een oplopende milliseconden-teller met een willekeurig referentiepunt, die na een bepaalde waarde terug naar nul springt.
 
 Example: ``time.ticks_ms()``
 
@@ -35,7 +35,7 @@ Example: ``time.ticks_ms()``
     ...
 
 def ticks_us() -> int:
-    """Krijg een toenemende milliseconde teller met een willekeurig referentiepunt, dat omwikkeld na een waarde.
+    """Verkrijg een oplopende microseconden-teller met een willekeurig referentiepunt, die na een bepaalde waarde terug naar nul springt.
 
 Example: ``time.ticks_us()``
 
@@ -43,8 +43,7 @@ Example: ``time.ticks_us()``
     ...
 
 def ticks_add(ticks: int, delta: int) -> int:
-    """Waarde van de offset ticks door een bepaald getal, die ofwel positief ofwel
-negatief kan zijn. (ticks toevoegen)
+    """Verhoog of verlaag de ticks-waarde met een opgegeven aantal, dat positief of negatief kan zijn.
 
 Example: ``time.ticks_add(time.ticks_ms(), 200)``
 
@@ -52,8 +51,8 @@ Given a ticks value, this function allows to calculate ticks
 value delta ticks before or after it, following modular-arithmetic
 definition of tick values.
 
-:param ticks: (tikken) Een ticks waarde
-:param delta: Een integer verschuiving
+:param ticks: Een ticks-waarde
+:param delta: Een geheel getal als offset
 
 Example::
 
@@ -70,12 +69,12 @@ Example::
     ...
 
 def ticks_diff(ticks1: int, ticks2: int) -> int:
-    """Meet het verschil in ticks tussen waarden die worden geretourneerd door ``time.ticks_ms()`` of ``ticks_us()``, als een ondertekende waarde die rond kan lopen.
+    """Meet het verschil in ticks tussen waarden die worden geretourneerd door ``time.ticks_ms()`` of ``ticks_us()``, als een ondertekend getal dat kan overlopen.
 
 Example: ``time.ticks_diff(scheduled_time, now)``
 
-:param ticks1: De waarde om van af te trekken
-:param ticks2: De waarde om af te trekken
+:param ticks1: De waarde waarvan wordt afgetrokken
+:param ticks2: De waarde die wordt afgetrokken
 
 The argument order is the same as for subtraction operator,
 ``ticks_diff(ticks1, ticks2)`` has the same meaning as ``ticks1 - ticks2``.

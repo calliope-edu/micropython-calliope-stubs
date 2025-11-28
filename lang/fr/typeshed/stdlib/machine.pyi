@@ -1,9 +1,9 @@
-"""Utilitaires bas niveau"""
+"""Utilitaires de bas niveau."""
 from typing import Any
-from .microbit import MicroBitDigitalPin
+from .calliope import MicroBitDigitalPin
 
 def unique_id() -> bytes:
-    """Récupère une chaîne d'octets représentant un identifiant unique d'une carte.
+    """Récupère une chaîne d'octets avec un identifiant unique d'un tableau.
 
 Example: ``machine.unique_id()``
 
@@ -54,8 +54,8 @@ function first waits until the pin input becomes equal to
 ``pulse_level``. If the pin is already equal to ``pulse_level`` then timing
 starts straight away.
 
-:param pin: (broche) La broche à utiliser
-:param pulse_level: 0 pour chronométrer une impulsion basse ou 1 pour chronométrer une impulsion haute.
+:param pin: La broche à utiliser
+:param pulse_level: 0 pour fois une impulsion faible ou 1 pour une impulsion élevée
 :param timeout_us: Un délai d'attente en microseconde
 :return: The duration of the pulse in microseconds, or -1 for a timeout waiting for the level to match ``pulse_level``, or -2 on timeout waiting for the pulse to end"""
     ...
@@ -66,7 +66,7 @@ class mem:
     def __getitem__(self, address: int) -> int:
         """Accéder à une valeur dans la mémoire.
 
-:param address: L'adresse en mémoire.
+:param address: (adresse) L'adresse en mémoire.
 :return: The value at that address as an integer."""
         ...
 

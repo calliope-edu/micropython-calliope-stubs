@@ -1,18 +1,18 @@
-"""Log gegevens in op je micro:bit V2."""
+"""Gegevens loggen naar je Calliope mini V3."""
 from typing import Literal, Mapping, Optional, Union, overload
 MILLISECONDS = 1
-"""Milliseconden tijdstempel formaat. (milliseconden)"""
+"""Tijdstempelformaat in milliseconden."""
 SECONDS = 10
-"""Seconden tijdstempel formaat. (seconden)"""
+"""Tijdstempelformaat in seconden."""
 MINUTES = 600
-"""Minuten tijdstempel formaat. (minuten)"""
+"""Tijdstempelformaat in minuten."""
 HOURS = 36000
-"""Uren tijdstempel formaat. (uren)"""
+"""Tijdstempelformaat in uren."""
 DAYS = 864000
-"""Dagen tijdstempel formaat. (dagen)"""
+"""Tijdstempelformaat in dagen."""
 
 def set_labels(*labels: str, timestamp: Optional[Literal[1, 10, 36000, 864000]]=SECONDS) -> None:
-    """Stel de logbestandheader in. (kies labels)
+    """De koptekst van het logbestand instellen.
 
 Example: ``log.set_labels('X', 'Y', 'Z', timestamp=log.MINUTES)``
 
@@ -27,13 +27,13 @@ present, it will generate a new header row with the additional columns.
 By default the first column contains a timestamp for each row. The time
 unit can be selected via the timestamp argument.
 
-:param *labels: Een willekeurig aantal positionele argumenten, elk corresponderend aan een vermelding in de log header.
-:param timestamp: (tijdstempel) Selecteer de eenheid van de tijdsaanduiding die automatisch als eerste kolom in elke rij wordt toegevoegd. Tijdstempel waarden kunnen een van ``log.MILLISECONDS``, ``log.SECONDS``, ``log.MINUTES``, , , ``log.HOURS``, ``log.DAYS`` of ``None`` om de tijdstempel uit te schakelen. De standaardwaarde is ``log.SECONDS``."""
+:param *labels: Een willekeurig aantal positionele argumenten, elk overeenkomend met een item in de logkop.
+:param timestamp: Selecteer de tijdstemp-eenheid die automatisch als eerste kolom in elke rij wordt toegevoegd. Tijdstempelwaarden kunnen ``log.MILLISECONDS``, ``log.SECONDS``, ``log.MINUTES``, ``log.HOURS``, ``log.DAYS`` zijn of ``None`` om de tijdstempel uit te schakelen. De standaardwaarde is ``log.SECONDS``."""
     ...
 
 @overload
 def add(data_dictionary: Optional[Mapping[str, Union[str, int, float]]]) -> None:
-    """Voeg een gegevensrij toe aan de log door een woordenboek van koppen en waarden te passeren. (toevoegen)
+    """Voeg een gegevensrij toe aan het logboek door een woordenboek met koppen en waarden door te geven.
 
 Example: ``log.add({ 'temp': temperature() })``
 
@@ -46,12 +46,12 @@ to the log with the extra labels.
 Labels previously specified and not present in a call to this function will
 be skipped with an empty value in the log row.
 
-:param data_dictionary: (gegevenswoordenboek) De gegevens die moeten worden geregistreerd als woordenboek met een sleutel voor elke header."""
+:param data_dictionary: De gegevens om te loggen als een woordenboek met een sleutel voor elke kop."""
     ...
 
 @overload
 def add(**kwargs: Union[str, int, float]) -> None:
-    """Voeg een gegevensrij toe aan het logboek met behulp van trefwoordargumenten. (toevoegen)
+    """Voeg een gegevensrij toe aan het logboek met behulp van sleutelwoordargumenten.
 
 Example: ``log.add(temp=temperature())``
 
@@ -66,7 +66,7 @@ be skipped with an empty value in the log row."""
     ...
 
 def delete(full=False):
-    """Verwijdert de inhoud van het log, inclusief headers. (verwijderen)
+    """De inhoud van het logboek verwijderen, inclusief koppen.
 
 Example: ``log.delete()``
 
@@ -75,15 +75,15 @@ To add the log headers again the ``set_labels`` function should to be called aft
 There are two erase modes; “full” completely removes the data from the physical storage,
 and “fast” invalidates the data without removing it.
 
-:param full: (volledig) ``True`` selecteert een "volledige" wissen en ``False`` selecteert de "snel" wis methode."""
+:param full: ``True`` kiest voor een "volledige" verwijdering en ``False`` kiest voor de "snelle" verwijdermethode."""
     ...
 
 def set_mirroring(serial: bool):
-    """Configureer het spiegelen van de data logging activiteit naar de seriële uitgang. (stel spiegelen in)
+    """Mirroring van de logboekactiviteit naar de seriële uitgang instellen.
 
 Example: ``log.set_mirroring(True)``
 
 Serial mirroring is disabled by default. When enabled, it will print to serial each row logged into the log file.
 
-:param serial: (serieel) ``True`` maakt het spiegelen van gegevens naar de seriële uitvoer mogelijk."""
+:param serial: ``True`` schakelt mirroring van gegevens naar de seriële uitgang in."""
     ...

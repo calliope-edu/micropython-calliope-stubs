@@ -1,18 +1,18 @@
-"""Journalisez des données sur votre micro:bit V2."""
+"""Enregistrez vos données dans votre Calliope mini V3."""
 from typing import Literal, Mapping, Optional, Union, overload
 MILLISECONDS = 1
 """Format d'horodatage en millisecondes."""
 SECONDS = 10
-"""Format d'horodatage en secondes."""
+"""Format d'horodatage en secondes. (secondes)"""
 MINUTES = 600
 """Format d'horodatage en minutes."""
 HOURS = 36000
-"""Format d'horodatage en heures."""
+"""Format d'horodatage en heures. (heures)"""
 DAYS = 864000
-"""Format d'horodatage en jours."""
+"""Format d'horodatage en jours. (jours)"""
 
 def set_labels(*labels: str, timestamp: Optional[Literal[1, 10, 36000, 864000]]=SECONDS) -> None:
-    """Définir l'en-tête du fichier journal
+    """Définir l'en-tête du fichier journal.
 
 Example: ``log.set_labels('X', 'Y', 'Z', timestamp=log.MINUTES)``
 
@@ -28,12 +28,12 @@ By default the first column contains a timestamp for each row. The time
 unit can be selected via the timestamp argument.
 
 :param *labels: Un nombre quelconque d'arguments positionnels, chacun correspondant à une entrée dans l'en-tête du journal.
-:param timestamp: (horodatage) Sélectionnez l'unité d'horodatage qui sera automatiquement ajoutée comme première colonne de chaque ligne. Les valeurs d'horodatage peuvent être l'une des suivantes ``log.MILLISECONDS``, ``log.SECONDS``, ``log.MINUTES``, ``log.HOURS``, ``log.DAYS`` ou ``None`` pour désactiver l'horodatage. La valeur par défaut est ``log.SECONDS``."""
+:param timestamp: Sélectionnez l'unité d'horodatage qui sera automatiquement ajoutée comme première colonne de chaque ligne. Les valeurs d'horodatage peuvent être l'une des suivantes ``log.MILLISECONDS``, ``log.SECONDS``, ``log.MINUTES``, ``log.HOURS``, ``log.DAYS`` ou ``None`` pour désactiver l'horodatage. La valeur par défaut est ``log.SECONDS``."""
     ...
 
 @overload
 def add(data_dictionary: Optional[Mapping[str, Union[str, int, float]]]) -> None:
-    """Ajoute une ligne de données au journal en passant un dictionnaire d'en-têtes et de valeurs.
+    """Ajoute une ligne de données au journal en passant un dictionnaire d'en-têtes et de valeurs. (ajouter)
 
 Example: ``log.add({ 'temp': temperature() })``
 
@@ -51,7 +51,7 @@ be skipped with an empty value in the log row.
 
 @overload
 def add(**kwargs: Union[str, int, float]) -> None:
-    """Ajoute une ligne de données au journal en utilisant des arguments nommés.
+    """Ajoute une ligne de données au journal en utilisant des arguments nommés. (ajouter)
 
 Example: ``log.add(temp=temperature())``
 
@@ -66,7 +66,7 @@ be skipped with an empty value in the log row."""
     ...
 
 def delete(full=False):
-    """Supprime le contenu du journal, y compris les en-têtes.
+    """Supprime le contenu du journal, y compris les en-têtes. (supprimer)
 
 Example: ``log.delete()``
 
@@ -75,7 +75,7 @@ To add the log headers again the ``set_labels`` function should to be called aft
 There are two erase modes; “full” completely removes the data from the physical storage,
 and “fast” invalidates the data without removing it.
 
-:param full: ``True`` sélectionne un effacement "complet" et ``False`` sélectionne la méthode d'effacement "rapide"."""
+:param full: (complet) ``True`` sélectionne un effacement "complet" et ``False`` sélectionne la méthode d'effacement "rapide"."""
     ...
 
 def set_mirroring(serial: bool):
@@ -85,5 +85,5 @@ Example: ``log.set_mirroring(True)``
 
 Serial mirroring is disabled by default. When enabled, it will print to serial each row logged into the log file.
 
-:param serial: ``True`` active la mise en miroir des données sur la sortie série."""
+:param serial: ``True`` permet la mise en miroir des données sur la sortie série."""
     ...

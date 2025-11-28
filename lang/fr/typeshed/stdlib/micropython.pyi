@@ -71,7 +71,7 @@ def mem_info(verbose: Any=None) -> None:
 
 Example: ``micropython.mem_info()``
 
-:param verbose: Si l'argument ``verbose`` est spécifié, des informations supplémentaires seront affichées."""
+:param verbose: Si l'argument ``verbose`` est donné, des informations supplémentaires seront imprimées."""
     ...
 
 def qstr_info(verbose: Any=None) -> None:
@@ -79,7 +79,7 @@ def qstr_info(verbose: Any=None) -> None:
 
 Example: ``micropython.qstr_info()``
 
-:param verbose: Si l'argument ``verbose`` est spécifié, des informations supplémentaires seront affichées.
+:param verbose: Si l'argument ``verbose`` est donné, des informations supplémentaires seront imprimées.
 
 The information that is printed is implementation dependent, but currently
 includes the number of interned strings and the amount of RAM they use.  In

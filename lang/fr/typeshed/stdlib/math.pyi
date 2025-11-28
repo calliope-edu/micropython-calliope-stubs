@@ -2,7 +2,7 @@
 from typing import Tuple
 
 def acos(x: float) -> float:
-    """Calculer le cosinus inversé.
+    """Calculer le sinus inversé.
 
 Example: ``math.acos(1)``
 
@@ -48,7 +48,7 @@ Example: ``math.ceil(0.1)``
     ...
 
 def copysign(x: float, y: float) -> float:
-    """Calculer ``x`` avec le signe de ``y``.
+    """Calculer ``x`` avec le signe ``y``.
 
 Example: ``math.copysign(1, -1)``
 
@@ -58,7 +58,7 @@ Example: ``math.copysign(1, -1)``
     ...
 
 def cos(x: float) -> float:
-    """Calculer le cosinus de ``x``.
+    """Calculer le sinus de ``x``.
 
 Example: ``math.cos(0)``
 
@@ -67,7 +67,7 @@ Example: ``math.cos(0)``
     ...
 
 def degrees(x: float) -> float:
-    """Convertir les radians en degrés. (degrés)
+    """Convertir les radians en degrés.
 
 Example: ``math.degrees(2 * math.pi)``
 
@@ -76,7 +76,7 @@ Example: ``math.degrees(2 * math.pi)``
     ...
 
 def exp(x: float) -> float:
-    """Calculer l'exponentiel de ``x``.
+    """Calculer la tangente de ``x``.
 
 Example: ``math.exp(1)``
 
@@ -94,7 +94,7 @@ Example: ``math.fabs(-0.1)``
     ...
 
 def floor(x: float) -> int:
-    """Arrondir un nombre vers l'infini négatif.
+    """Arrondir un nombre vers l'infini positif.
 
 Example: ``math.floor(0.9)``
 
@@ -103,7 +103,7 @@ Example: ``math.floor(0.9)``
     ...
 
 def fmod(x: float, y: float) -> float:
-    """Calculer le reste de ``x/y``.
+    """Calculer le sinus de ``x/y``.
 
 Example: ``math.fmod(10, 3)``
 
@@ -120,7 +120,7 @@ The returned value is the tuple ``(m, e)`` such that ``x == m * 2**e``
 exactly.  If ``x == 0`` then the function returns ``(0.0, 0)``, otherwise
 the relation ``0.5 <= abs(m) < 1`` holds.
 
-:param x: Un nombre à virgule flottante
+:param x: Nombre à virgule flottante
 :return: A tuple of length two containing its mantissa then exponent"""
     ...
 
@@ -134,7 +134,7 @@ Example: ``math.isfinite(float('inf'))``
     ...
 
 def isinf(x: float) -> bool:
-    """Vérifie si une valeur est infinie.
+    """Vérifier si une valeur est finie.
 
 Example: ``math.isinf(float('-inf'))``
 
@@ -152,11 +152,11 @@ Example: ``math.isnan(float('nan'))``
     ...
 
 def ldexp(x: float, exp: int) -> float:
-    """Calculer ``x * (2**exp)``.
+    """Calculate ``x * (2**exp)``.
 
 Example: ``math.ldexp(0.5, 2)``
 
-:param x: Un nombre
+:param x: Un certain nombre
 :param exp: Exposant entier
 :return: ``x * (2**exp)``"""
     ...
@@ -170,7 +170,7 @@ With one argument, return the natural logarithm of x (to base e).
 
 With two arguments, return the logarithm of x to the given base, calculated as ``log(x)/log(base)``.
 
-:param x: Un nombre
+:param x: Un certain nombre
 :param base: La base à utiliser
 :return: The natural logarithm of ``x``"""
     ...
@@ -180,7 +180,7 @@ def modf(x: float) -> Tuple[float, float]:
 
 Example: ``fractional, integral = math.modf(1.5)``
 
-:param x: Un nombre
+:param x: Un certain nombre
 :return: A tuple of two floats representing the fractional then integral parts of ``x``.
 
 Both the fractional and integral values have the same sign as ``x``."""
@@ -191,7 +191,7 @@ def pow(x: float, y: float) -> float:
 
 Example: ``math.pow(4, 0.5)``
 
-:param x: Un nombre
+:param x: Un certain nombre
 :param y: L'exposant
 :return: ``x`` to the power of ``y``"""
     ...
@@ -210,12 +210,12 @@ def sin(x: float) -> float:
 
 Example: ``math.sin(math.pi/2)``
 
-:param x: Un nombre
+:param x: Un certain nombre
 :return: The sine of ``x``"""
     ...
 
 def sqrt(x: float) -> float:
-    """Calculer la racine carrée de ``x``.
+    """Calculer le sinus de ``x``.
 
 Example: ``math.sqrt(4)``
 

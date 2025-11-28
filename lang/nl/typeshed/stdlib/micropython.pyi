@@ -1,10 +1,9 @@
-"""MicroPython intern."""
+"""MicroPython-internals."""
 from typing import Any, TypeVar, overload
 _T = TypeVar('_T')
 
 def const(expr: _T) -> _T:
-    """Gebruikt om te verklaren dat de expressie een constante is zodat de compiler
-deze kan optimaliseren.
+    """Wordt gebruikt om te verklaren dat de expressie een constante is, zodat de compiler deze kan optimaliseren.
 
 The use of this function should be as follows::
 
@@ -22,7 +21,7 @@ global variable, and does not take up any memory during execution.
 
 @overload
 def opt_level() -> int:
-    """Krijg het huidige optimalisatieniveau voor de compilatie van scripts. (Kies niveau)
+    """Het huidige optimalisatieniveau voor het compileren van scripts ophalen.
 
 Example: ``micropython.opt_level()``
 
@@ -44,7 +43,7 @@ The optimisation level controls the following compilation features:
 
 @overload
 def opt_level(level: int) -> None:
-    """Stelt het optimalisatie niveau in voor de latere compilatie van scripts. (opt niveau)
+    """Het optimalisatieniveau instellen voor het volgende compileren van scripts.
 
 Example: ``micropython.opt_level(1)``
 
@@ -63,23 +62,23 @@ The optimisation level controls the following compilation features:
 
 The default optimisation level is usually level 0.
 
-:param level: (niveau) Een integer optimaliserings niveau."""
+:param level: Een geheel optimalisatieniveau."""
     ...
 
 def mem_info(verbose: Any=None) -> None:
-    """Druk informatie af over het momenteel gebruikte geheugen.
+    """Informatie over het momenteel gebruikte geheugen weergeven.
 
 Example: ``micropython.mem_info()``
 
-:param verbose: Als het argument van ``verbose`` wordt opgegeven, wordt extra informatie afgedrukt."""
+:param verbose: Als het argument ``verbose`` wordt meegegeven, wordt extra informatie getoond."""
     ...
 
 def qstr_info(verbose: Any=None) -> None:
-    """Druk informatie af over momenteel gebruikte interne tekenreeksen.
+    """Informatie over momenteel geïnterneerde strings weergeven.
 
 Example: ``micropython.qstr_info()``
 
-:param verbose: Als het argument van ``verbose`` wordt opgegeven, wordt extra informatie afgedrukt.
+:param verbose: Als het argument ``verbose`` wordt meegegeven, wordt extra informatie getoond.
 
 The information that is printed is implementation dependent, but currently
 includes the number of interned strings and the amount of RAM they use.  In
@@ -87,7 +86,7 @@ verbose mode it prints out the names of all RAM-interned strings."""
     ...
 
 def stack_use() -> int:
-    """Retourneert een integer getal dat huidige hoeveelheid stack vertegenwoordigt die wordt gebruikt. (stapel gebruik)
+    """Een geheel getal retourneren dat de huidige hoeveelheid gebruikte stack aangeeft.
 
 Example: ``micropython.stack_use()``
 
@@ -98,7 +97,7 @@ should be used to compute differences in stack usage at different points.
     ...
 
 def heap_lock() -> None:
-    """Lock de heap. (heap slot)
+    """De heap vergrendelen.
 
 Example: ``micropython.heap_lock()``
 
@@ -107,7 +106,7 @@ raised if any heap allocation is attempted."""
     ...
 
 def heap_unlock() -> None:
-    """Unlock the heap.
+    """De heap ontgrendelen.
 
 Example: ``micropython.heap_unlock()``
 
@@ -116,11 +115,11 @@ raised if any heap allocation is attempted."""
     ...
 
 def kbd_intr(chr: int) -> None:
-    """Stel het karakter in dat een ``KeyboardInterrupt`` -uitzondering maakt.
+    """Het teken instellen dat een ``KeyboardInterrupt``-exceptie zal veroorzaken.
 
 Example: ``micropython.kbd_intr(-1)``
 
-:param chr: Karakter code om de onderbreking of -1 om opname van Ctrl-C uit te schakelen.
+:param chr: Tekencode om de interrupt te veroorzaken of -1 om het opvangen van Ctrl-C uit te schakelen.
 
 By default this is set to 3 during script execution, corresponding to Ctrl-C.
 Passing -1 to this function will disable capture of Ctrl-C, and passing 3

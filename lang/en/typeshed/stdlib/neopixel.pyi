@@ -1,6 +1,6 @@
 """Individually addressable RGB and RGBW LED strips.
 """
-from .microbit import MicroBitDigitalPin
+from .calliope import MicroBitDigitalPin
 from typing import Tuple
 
 class NeoPixel:
@@ -40,7 +40,7 @@ class NeoPixel:
         """
         ...
     def write(self) -> None:
-        """Show the pixels (micro:bit V2 only).
+        """Show the pixels (Calliope mini V3 only).
 
         Example: ``np.write()``
 

@@ -12,11 +12,11 @@ Heap memory can still be allocated,
 and garbage collection can still be initiated manually using ``gc.collect``."""
 
 def collect() -> None:
-    """Exécute une collecte avec le ramasse-miettes"""
+    """Exécute une collecte avec le ramasse-miettes."""
     ...
 
 def mem_alloc() -> int:
-    """Obtenir le nombre d'octets alloués pour le tas en RAM
+    """Obtenir le nombre d'octets alloués pour le tas en RAM.
 
 :return: The number of bytes allocated.
 
@@ -33,7 +33,7 @@ This function is MicroPython extension."""
 
 @overload
 def threshold() -> int:
-    """Demander le seuil d'allocation supplémentaire GC.
+    """Demander le seuil d'allocation supplémentaire GC. (seuil)
 
 :return: The GC allocation threshold.
 
@@ -44,7 +44,7 @@ implementations, its signature and semantics are different."""
 
 @overload
 def threshold(amount: int) -> None:
-    """Fixer le seuil d'allocation supplémentaire GC.
+    """Fixer le seuil d'allocation supplémentaire GC. (seuil)
 
 Normally, a collection is triggered only when a new allocation
 cannot be satisfied, i.e. on an  out-of-memory (OOM) condition.

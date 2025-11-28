@@ -38,11 +38,11 @@ class uname_result(Tuple[str, str, str, str, str]):
     nodename: str
     """Nom de la machine sur le réseau (selon implémentation)."""
     release: str
-    """La release du système d'exploitation"""
+    """La release du système d'exploitation."""
     version: str
-    """Version du système d'exploitation"""
+    """Version du système d'exploitation."""
     machine: str
-    """Identifiant matériel."""
+    """Identifiant de matériel."""
 
 def uname() -> uname_result:
     """Retourne les informations identifiant le système d'exploitation actuel.

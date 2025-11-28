@@ -3,7 +3,7 @@ from typing import Tuple
 from typing import List
 
 def listdir() -> List[str]:
-    """Bestanden weergeven.
+    """Lijst met bestanden.
 
 Example: ``os.listdir()``
 
@@ -12,37 +12,37 @@ persistent on-device file system."""
     ...
 
 def remove(filename: str) -> None:
-    """Verwijder (verwijder) een bestand. (verwijder)
+    """Verwijder (delete) een bestand.
 
 Example: ``os.remove('data.txt')``
 
-:param filename: (bestands naam) Het bestand is verwijderd
+:param filename: Het bestand dat moet worden verwijderd.
 
 If the file does not exist an ``OSError`` exception will occur."""
     ...
 
 def size(filename: str) -> int:
-    """Geeft de grootte van een bestand weer. (grootte)
+    """Geeft de grootte van een bestand terug.
 
 Example: ``os.size('data.txt')``
 
-:param filename: (bestands naam) Het bestand
+:param filename: Het bestand
 :return: The size in bytes.
 
 If the file does not exist an ``OSError`` exception will occur."""
 
 class uname_result(Tuple[str, str, str, str, str]):
-    """Resultaat van ``os.uname()`` (uname resultaat)"""
+    """Resultaat van ``os.uname()``"""
     sysname: str
-    """Besturingssysteem naam"""
+    """Naam van het besturingssysteem."""
     nodename: str
-    """Naam van machine op het netwerk (implementation-defined)."""
+    """Naam van de machine in het netwerk (implementatieafhankelijk)."""
     release: str
-    """Besturingssysteem release. (vrijgeven)"""
+    """Versie van het besturingssysteem."""
     version: str
-    """Besturingssysteem versie. (versie)"""
+    """Versienummer van het besturingssysteem."""
     machine: str
-    """Identificatie hardware"""
+    """Hardware-identificatie."""
 
 def uname() -> uname_result:
     """Geeft informatie terug die het huidige besturingssysteem identificeert.

@@ -2,7 +2,7 @@
 from typing import TypeVar, Sequence, Union, overload
 
 def getrandbits(n: int) -> int:
-    """Générer un entier avec ``n`` bits aléatoires.
+    """Générer un entier avec des bits aléatoires ``n``.
 
 Example: ``random.getrandbits(1)``
 
@@ -26,7 +26,7 @@ def randint(a: int, b: int) -> int:
 Example: ``random.randint(0, 9)``
 
 :param a: Valeur de départ pour l'intervalle (inclus)
-:param b: Valeur de fin pour l'intervalle (inclus)
+:param b: Valeur de départ pour l'intervalle (inclus)
 
 Alias for ``randrange(a, b + 1)``."""
     ...
@@ -37,23 +37,23 @@ def randrange(stop: int) -> int:
 
 Example: ``random.randrange(10)``
 
-:param stop: Valeur de fin pour l'intervalle (exclusif)"""
+:param stop: Valeur de départ pour l'intervalle (inclus)"""
     ...
 
 @overload
 def randrange(start: int, stop: int, step: int=1) -> int:
-    """Choisir un élément sélectionné aléatoirement dans ``range(start, stop, step)``.
+    """Choisir un élément sélectionné au hasard dans ``range(start, stop, step)``.
 
 Example: ``random.randrange(0, 10)``
 
-:param start: Le début de la plage (inclus)
+:param start: Valeur de départ pour l'intervalle (inclus)
 :param stop: La fin de l'intervalle (exclusif)
 :param step: L'incrément."""
     ...
 _T = TypeVar('_T')
 
 def choice(seq: Sequence[_T]) -> _T:
-    """Choisir un élément aléatoire dans la séquence non vide ``seq``.
+    """Choisir un élément aléatoire dans la séquence ``seq`` non vide.
 
 Example: ``random.choice([Image.HAPPY, Image.SAD])``
 
@@ -63,7 +63,7 @@ If ``seq`` is  empty, raises ``IndexError``."""
     ...
 
 def random() -> float:
-    """Générer un nombre aléatoire à virgule flottante [0.0, 1.0).
+    """Générer un nombre aléatoire à virgule flottante [0.0, 1.0].
 
 Example: ``random.random()``
 
@@ -71,10 +71,10 @@ Example: ``random.random()``
     ...
 
 def uniform(a: float, b: float) -> float:
-    """Renvoie un nombre aléatoire à virgule flottante entre ``a`` et ``b`` inclus.
+    """Renvoie un nombre flottant aléatoire entre ``a`` et ``b`` inclus.
 
 Example: ``random.uniform(0, 9)``
 
 :param a: Valeur de départ pour l'intervalle (inclus)
-:param b: Valeur de fin pour l'intervalle (inclus)"""
+:param b: Valeur de départ pour l'intervalle (inclus)"""
     ...

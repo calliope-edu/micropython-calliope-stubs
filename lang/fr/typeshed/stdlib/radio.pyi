@@ -1,4 +1,4 @@
-"""Communiquer entre micro:bits avec la radio intégrée."""
+"""Communiquez entre Calliope minis avec la radio intégrée."""
 from _typeshed import WriteableBuffer
 from typing import Optional, Tuple
 RATE_1MBIT: int
@@ -28,16 +28,16 @@ Example: ``radio.config(group=42)``
 
 The default configuration is suitable for most use.
 
-:param length: (par défaut=32) définit la longueur maximale en octets d'un message envoyé via la radio.
-Il peut faire jusqu'à 251 octets de long (254 - 3 octets pour S0, LENGTH et préambule S1).
+:param length: (default=32) définit la longueur maximale en octets d'un message envoyé via la radio.
+Il peut être jusqu'à 251 octets de long (254 - 3 octets pour S0, LENGTH et S1 préambule).
 :param queue: (par défaut=3) spécifie le nombre de messages qui peuvent être stockés dans la file d'attente des messages entrants.
 S'il n'y a plus de place dans la file d'attente des messages entrants, alors le message entrant est abandonné.
 :param channel: (par défaut=7) une valeur entière comprise entre 0 et 83 (y compris) qui définit un « canal » arbitraire sur lequel la radio est réglée.
-Les messages seront envoyés via ce canal et seuls les messages reçus via ce canal seront placés dans la file d'attente des messages entrants. Chaque incrément est de 1 MHz de largeur, basé à 2400 MHz.
+Les messages seront envoyés via ce canal et seuls les messages reçus via ce canal seront placés dans la file d'attente des messages entrants. Chaque incrément est de 1 Mhz de largeur, basé à 2400 Mhz.
 :param power: (par défaut=6) est une valeur entière comprise entre 0 et 7 (y compris) pour indiquer la force du signal utilisé lors de la diffusion d'un message.
 Plus la valeur est élevée, plus le signal est fort, mais plus les besoins en alimentation sont élevés. La numérotation se traduit par des positions dans la liste suivante de valeurs en dBm (décibel milliwatt) : -30, -20, -16, -12, -8, -4, 0, 4.
 :param address: (par défaut=0x75626974) un nom arbitraire, exprimé sous la forme d'une adresse 32-bit, utilisé pour filtrer au niveau matériel les paquet entrants, seuls les paquets correspondant à l'adresse définie seront conservés.
-La valeur par défaut utilisée par d'autres plateformes liées au micro:bit est celle indiquée ici.
+La valeur par défaut utilisée par d'autres plateformes liées au Calliope mini est celle indiquée ici.
 :param group: (par défaut=0) une valeur de 8 bits (0-255) utilisée avec ``address`` lors du filtrage des messages.
 Conceptuellement, "adress" est comme l'adresse d'une maison ou d'un bureau, et "group" est comme la personne à laquelle vous voulez envoyer votre message.
 :param data_rate: (par défaut=``radio.RATE_1MBIT``) indique la vitesse à laquelle le débit de données a lieu.
@@ -47,7 +47,7 @@ If ``config`` is not called then the defaults described above are assumed."""
     ...
 
 def reset() -> None:
-    """Réinitialiser les paramètres à leurs valeurs par défaut.
+    """Rétablir les paramètres à leurs valeurs par défaut.
 
 Example: ``radio.reset()``
 
@@ -85,7 +85,7 @@ def send(message: str) -> None:
 Example: ``radio.send('hello')``
 
 This is the equivalent of ``radio.send_bytes(bytes(message, 'utf8'))`` but with ``b'\x01\x00\x01'``
-prepended to the front (to make it compatible with other platforms that target the micro:bit).
+prepended to the front (to make it compatible with other platforms that target the Calliope mini).
 
 :param message: Le texte à envoyer."""
     ...
@@ -97,7 +97,7 @@ Example: ``radio.receive()``
 
 Equivalent to ``str(receive_bytes(), 'utf8')`` but with a check that the the first
 three bytes are ``b'\x01\x00\x01'`` (to make it compatible with other platforms that
-may target the micro:bit).
+may target the Calliope mini).
 
 :return: The message with the prepended bytes stripped and converted to a string.
 
@@ -124,7 +124,7 @@ For example::
         msg, rssi, timestamp = details
 
 This function is useful for providing information needed for triangulation
-and/or trilateration with other micro:bit devices.
+and/or trilateration with other Calliope mini devices.
 
 :return: ``None`` if there is no message, otherwise a tuple of length three with the bytes, strength and timestamp values."""
     ...

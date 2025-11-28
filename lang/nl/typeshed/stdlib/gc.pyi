@@ -1,22 +1,22 @@
-"""Beheer de garbagecollector"""
+"""De garbagecollector beheren"""
 from typing import overload
 
 def enable() -> None:
-    """Automatische afvalcollectie inschakelen. (inschakelen)"""
+    """Automatische garbagecollection inschakelen."""
     ...
 
 def disable() -> None:
-    """Automatische afvalinzameling uitschakelen. (uitschakelen)
+    """Automatische garbagecollection uitschakelen.
 
 Heap memory can still be allocated,
 and garbage collection can still be initiated manually using ``gc.collect``."""
 
 def collect() -> None:
-    """Voer een garbagecollectie uit. (verzamel)"""
+    """Een garbagecollection uitvoeren."""
     ...
 
 def mem_alloc() -> int:
-    """Krijg het aantal bytes van heap RAM die toegewezen zijn.
+    """Het aantal bytes heap-RAM dat is toegewezen ophalen.
 
 :return: The number of bytes allocated.
 
@@ -24,7 +24,7 @@ This function is MicroPython extension."""
     ...
 
 def mem_free() -> int:
-    """Krijg het aantal bytes van beschikbare heap RAM, of -1 als dit bedrag niet bekend is.
+    """Het aantal bytes beschikbaar heap-RAM ophalen, of -1 als dit onbekend is.
 
 :return: The number of bytes free.
 
@@ -33,7 +33,7 @@ This function is MicroPython extension."""
 
 @overload
 def threshold() -> int:
-    """Vraag de extra GC toewijzingsdrempel op. (drempelwaarde)
+    """De extra GC-allocatiedrempel opvragen.
 
 :return: The GC allocation threshold.
 
@@ -44,7 +44,7 @@ implementations, its signature and semantics are different."""
 
 @overload
 def threshold(amount: int) -> None:
-    """Stel de extra GC toewijzingsdrempel in. (drempelwaarde)
+    """De extra GC-allocatiedrempel instellen.
 
 Normally, a collection is triggered only when a new allocation
 cannot be satisfied, i.e. on an  out-of-memory (OOM) condition.
@@ -64,5 +64,5 @@ This function is a MicroPython extension. CPython has a similar
 function - ``set_threshold()``, but due to different GC
 implementations, its signature and semantics are different.
 
-:param amount: (bedrag) Het aantal bytes waarna een garbage collectie moet worden geactiveerd."""
+:param amount: Het aantal bytes waarna een garbagecollection moet worden uitgevoerd."""
     ...

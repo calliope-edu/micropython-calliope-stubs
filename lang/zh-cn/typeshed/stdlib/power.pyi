@@ -1,7 +1,7 @@
-"""Manage the power modes of the micro:bit (V2 only).
+"""Manage the power modes of the Calliope mini (V3 only).
 """
 
-from microbit import MicroBitDigitalPin, Button
+from calliopemini import MicroBitDigitalPin, Button
 from typing import Optional, Tuple, Union
 
 def off() -> None:
@@ -12,7 +12,7 @@ def off() -> None:
     This is the equivalent to pressing the reset button for a few seconds,
     to set the board in "Off mode".
 
-    The micro:bit will only wake up if the reset button is pressed or,
+    The Calliope mini will only wake up if the reset button is pressed or,
     if on battery power, when a USB cable is connected.
 
     When the board wakes up it will start for a reset state, so your program
@@ -27,7 +27,7 @@ def deep_sleep(
     ] = None,
     run_every: bool = True,
 ) -> None:
-    """Set the micro:bit into a low power mode where it can wake up and continue operation.
+    """Set the Calliope mini into a low power mode where it can wake up and continue operation.
 
     Example: ``power.deep_sleep(wake_on=(button_a, button_b))``
 
@@ -48,6 +48,6 @@ def deep_sleep(
 
     :param ms: A time in milliseconds to wait before it wakes up.
     :param wake_on: A single instance or a tuple of pins and/or buttons to wake up the board, e.g. ``deep_sleep(wake_on=button_a)`` or ``deep_sleep(wake_on=(pin0, pin2, button_b))``.
-    :param run_every: A boolean to configure if the functions scheduled with ``microbit.run_every`` will continue to run while it sleeps.
+    :param run_every: A boolean to configure if the functions scheduled with ``calliope.run_every`` will continue to run while it sleeps.
     """
     ...

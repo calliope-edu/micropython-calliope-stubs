@@ -3,7 +3,7 @@ from _typeshed import ReadableBuffer, WriteableBuffer
 from typing import Any, Tuple, Union
 
 def calcsize(fmt: str) -> int:
-    """Récupère le nombre d'octets nécessaires pour stocker le ``fmt`` donné.
+    """Récupère le nombre d'octets nécessaires pour stocker la ``fmt`` donnée.
 
 Example: ``struct.calcsize('hf')``
 
@@ -12,7 +12,7 @@ Example: ``struct.calcsize('hf')``
     ...
 
 def pack(fmt: str, v1: Any, *vn: Any) -> bytes:
-    """Rassembler les valeurs selon une chaîne de mise en forme.
+    """Rassembler les valeurs selon une chaîne de format.
 
 Example: ``struct.pack('hf', 1, 3.1415)``
 
@@ -23,13 +23,13 @@ Example: ``struct.pack('hf', 1, 3.1415)``
     ...
 
 def pack_into(fmt: str, buffer: WriteableBuffer, offset: int, v1: Any, *vn: Any) -> None:
-    """Rassembler les valeurs selon une chaîne de format. (Rassembler dans)
+    """Rassembler les valeurs selon une chaîne de format.
 
 Example: ``struct.pack_info('hf', buffer, 1, 3.1415)``
 
-:param fmt: La chaîne de format.
+:param fmt: La chaîne de mise en forme.
 :param buffer: Le tampon cible dans lequel écrire.
-:param offset: Le décalage dans le tampon. Peut être négatif pour compter à partir de la fin du tampon.
+:param offset: Le décalage dans le tampon. Peut être négatif à compter à partir de la fin du tampon.
 :param v1: La première valeur.
 :param *vn: Les valeurs restantes."""
     ...
@@ -39,7 +39,7 @@ def unpack(fmt: str, data: ReadableBuffer) -> Tuple[Any, ...]:
 
 Example: ``v1, v2 = struct.unpack('hf', buffer)``
 
-:param fmt: La chaîne de format.
+:param fmt: La chaîne de mise en forme.
 :param data: Les données.
 :return: A tuple of the unpacked values."""
     ...
@@ -49,8 +49,8 @@ def unpack_from(fmt: str, buffer: ReadableBuffer, offset: int=0) -> Tuple:
 
 Example: ``v1, v2 = struct.unpack_from('hf', buffer)``
 
-:param fmt: La chaîne de format.
+:param fmt: La chaîne de mise en forme.
 :param buffer: Le tampon source à partir duquel lire.
-:param offset: Le décalage dans le tampon. Peut être négatif pour compter à partir de la fin du tampon.
+:param offset: Le décalage dans le tampon. Peut être négatif à compter à partir de la fin du tampon.
 :return: A tuple of the unpacked values."""
     ...
